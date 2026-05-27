@@ -17,6 +17,8 @@ const SAMPLE_TEXTS = {
   ]
 };
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+
 export default function App() {
   const [activeTab, setActiveTab] = useState("sentiment");
   const [inputText, setInputText] = useState("");
@@ -39,7 +41,7 @@ export default function App() {
 
   const fetchModelsStatus = async () => {
     try {
-      const res = await fetch("/api/models");
+      const res = await fetch(`${API_BASE}/api/models`);
       if (res.ok) {
         const data = await res.json();
         setModelsInfo(data);
@@ -78,17 +80,17 @@ export default function App() {
     let payload = {};
 
     if (activeTab === "sentiment") {
-      endpoint = "/api/sentiment";
+      endpoint = `${API_BASE}/api/sentiment`;
       payload = { text: inputText };
     } else if (activeTab === "summarize") {
-      endpoint = "/api/summarize";
+      endpoint = `${API_BASE}/api/summarize`;
       payload = { 
         text: inputText,
         min_length: parseInt(sumMinLen),
         max_length: parseInt(sumMaxLen)
       };
     } else if (activeTab === "generate") {
-      endpoint = "/api/generate";
+      endpoint = `${API_BASE}/api/generate`;
       payload = { 
         text: inputText,
         max_length: parseInt(maxLength),
